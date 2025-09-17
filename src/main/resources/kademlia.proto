@@ -1,0 +1,61 @@
+syntax = "proto3";
+package proto;
+option java_package = "generated";
+
+service KademliaService{
+  rpc Ping(PeerInfo) returns (PeerInfo);
+  rpc FindNode(NodeID) returns (PeerList);
+  rpc store(StoreRequest) returns (StoreResponse);
+  rpc findValue (findValueRequest) returns (findValueResponse);
+  rpc getStorage (PeerInfo) returns (getResponse);
+}
+
+message PeerInfo{
+  bytes id = 1;
+  string ip = 2;
+  int32 port = 3;
+}
+
+message PeerList {
+  repeated PeerInfo nearNodes = 1;  // List of near nodes found
+}
+
+message NodeID{
+  bytes id = 1;
+}
+
+message StoreRequest{
+  bytes id = 1;
+  string ip = 2;
+  int32 port = 3;
+  bytes key = 4;
+  string value = 5;
+  bytes signature = 6;
+  bytes pubkey = 7;
+}
+
+message StoreResponse{
+  bool success = 1;
+  bool need2refresh = 2;
+}
+
+message findValueRequest {
+  bytes key = 1;  // The key for which the value is being searched
+  bytes id = 2;    // NodeId of the requesting node
+  int32 port = 3;  // Port of the requesting node
+  string ip = 4;   // IP address of the requesting node
+}
+
+message findValueResponse {
+  string value = 1;              // Value if it exists in storage
+  repeated PeerInfo nearNodes = 2; // List of nodes near the target identifier
+}
+
+message getResponse{
+  repeated KeyValuePair keyValues = 1;
+}
+
+message KeyValuePair {
+  bytes key = 1;
+  string value = 2;
+}

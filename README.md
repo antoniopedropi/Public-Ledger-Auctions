@@ -1,2 +1,4 @@
-# Public-Ledger-Auctions
-Implementation of a non-permissioned public blockchain in Java, featuring configurable consensus (PoW &amp; DPoS), secure P2P networking with S/Kademlia, and an integrated auction system for decentralized transaction storage.
+# Public Ledger for Auctions
+
+This project implements a **non-permissioned public blockchain** to act as a decentralized ledger for auction transactions.  
+Developed as part of the *System and Data Security 23/24* assignment.
